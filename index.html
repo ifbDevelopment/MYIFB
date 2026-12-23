@@ -2869,7 +2869,7 @@ function ApplianceFrame({ k, sec, mode, onSec }) {
   useEffect(() => { if (ready) send(mode === 'auto' ? { ap: 'mode', m: 'demo' } : { ap: 'sec', i: sec.i }); }, [ready, mode]);
   return html`<div className="ap-wrap"><iframe ref=${ref} key=${g.k} className="ap-frame" title=${g.label} srcDoc=${apDoc(g.k)}></iframe></div>`;
 }
-const TABS = [{ k: 'home', label: 'Home', landing: "gh-landing", groups: HOME_GROUPS }, { k: 'shop', label: 'Shop', landing: "sp-landing", groups: SHOP_GROUPS }, { k: 'service', label: 'Service', landing: 'home', groups: GROUPS }, { k: 'personal', label: 'Personalization', landing: 'pz-mine', groups: PZ_GROUPS }, { k: 'appliances', label: 'Appliances', landing: 'ap-hnc', groups: AP_GROUPS }];
+const TABS = [{ k: 'home', label: 'Home', landing: "gh-landing", groups: HOME_GROUPS }, { k: 'shop', label: 'Shop', landing: "sp-landing", groups: SHOP_GROUPS }, { k: 'service', label: 'Service', landing: 'home', groups: GROUPS }, { k: 'personal', label: 'Use Case', landing: 'pz-mine', groups: PZ_GROUPS }, { k: 'appliances', label: 'Appliances', landing: 'ap-hnc', groups: AP_GROUPS }];
 const ALL_GROUPS = TABS.flatMap(t => t.groups.map(g => ({ ...g, tab: t.k })));
 const LANDINGS = TABS.map(t => ({ k: 'landing-' + t.k, tab: t.k, label: t.label + ' landing', subs: [[t.landing, t.label + ' landing']], screens: [t.landing] }));
 const flowOf = k => k === 'landing-appliances' ? AP_GROUPS[0] : ALL_GROUPS.find(g => g.k === k) || LANDINGS.find(l => l.k === k) || LANDINGS.find(l => l.tab === 'service');
